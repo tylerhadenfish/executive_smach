@@ -231,12 +231,12 @@ class ActionServerWrapper():
 
         except smach.InvalidUserCodeError as ex:
             self.__node.get_logger().error("Exception thrown while executing wrapped container.")
-            goal_handle.aborted()
+            goal_handle.abort()
             thread.join()
             return
         except:
             self.__node.get_logger().error("Exception thrown:while executing wrapped container: " + traceback.format_exc())
-            goal_handle.aborted()
+            goal_handle.abort()
             thread.join()
             return
 
@@ -262,7 +262,7 @@ class ActionServerWrapper():
             goal_handle.canceled()
         else: #if container_outcome in self._aborted_outcomes:
             self.__node.get_logger().info('ABORTED')
-            goal_handle.aborted()
+            goal_handle.abort()
         
         thread.join()
         return result
